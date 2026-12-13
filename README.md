@@ -16,6 +16,8 @@ We use the mathematics file of the *Student Performance* data set (Cortez, 2008)
 
 The `download_data.py` script downloads the data into `data/raw/`. The `clean_split_data.py` script then validates the raw data, cleans it, and writes the cleaned data and the train/test split to `data/processed/`.
 
+The original UCI archive also contains `student-por.csv` (Portuguese language course data), `student-merge.R` (a script for merging the two course datasets), and `student.txt` (the dataset codebook). These files were obtained during the initial manual download and are not required to reproduce our analysis. The automated download script extracts only `student-mat.csv`, which is the sole raw data file used in our analysis. Variable definitions and valid values are documented on the [UCI Student Performance dataset page](https://archive.ics.uci.edu/dataset/320/student+performance).
+
 ## Usage
 
 We run the analysis in a Docker container so everyone uses the same software and package versions. The image is available on [Docker Hub](https://hub.docker.com/r/arunark3/dsci-522-group-34-repository).
