@@ -17,7 +17,9 @@ import pandas as pd
 import pandera.pandas as pa
 from sklearn.model_selection import train_test_split
 
-# All 33 columns of student-mat.csv, in order (data/raw/student.txt)
+# All 33 columns of student-mat.csv, in order.
+# Reference: https://archive.ics.uci.edu/dataset/320/student+performance
+
 RAW_COLUMNS = [
     "school", "sex", "age", "address", "famsize", "Pstatus", "Medu", "Fedu",
     "Mjob", "Fjob", "reason", "guardian", "traveltime", "studytime", "failures",
@@ -44,7 +46,7 @@ COLUMN_NAMES = {
 TARGET = "paid_classes"
 FEATURES = [name for name in COLUMN_NAMES.values() if name != TARGET]
 
-# The documented range of each numeric column (data/raw/student.txt)
+# The documented range of each numeric column (UCI dataset documentation).
 VALUE_RANGES = {
     "Medu": (0, 4),
     "Fedu": (0, 4),
@@ -52,7 +54,7 @@ VALUE_RANGES = {
     "failures": (0, 4),
 }
 
-# The documented levels of each categorical column (data/raw/student.txt)
+# The documented levels of each categorical column (UCI dataset documentation).
 JOBS = ["teacher", "health", "services", "at_home", "other"]
 CATEGORY_LEVELS = {
     "paid": ["yes", "no"],
