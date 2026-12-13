@@ -228,7 +228,7 @@ def main(raw_data, data_to, seed):
 
     # .corr() needs numbers, so we one-hot encode the categorical features
     # (dropping one level of each) and turn the response into 0 and 1
-    encoded = pd.get_dummies(student_math_train[FEATURES], drop_first=True, dtype=int)
+    encoded = pd.get_dummies(student_math_train[FEATURES], drop_first=False, dtype=int)
     is_paid = (student_math_train[TARGET] == "yes").astype(int)
 
     # check 10: no anomalous correlations between target and features
