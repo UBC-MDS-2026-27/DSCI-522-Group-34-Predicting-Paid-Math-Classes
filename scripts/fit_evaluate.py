@@ -7,19 +7,12 @@ import altair as alt
 import click
 import joblib
 import pandas as pd
-from sklearn.metrics import (
-    accuracy_score,
-    confusion_matrix,
-    f1_score,
-    precision_score,
-    recall_score,
-)
 
 # Allow imports from the repository's src/ directory.
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from src.fit_model import FEATURE_COLUMNS, fit_and_select_model
-
+from src.fit_model import fit_and_select_model
+from src.evaluate_model import evaluate_model
 
 @click.command()
 @click.option(
@@ -54,8 +47,6 @@ def main(train_data, test_data, output_dir, seed):
     output_dir.mkdir(parents=True, exist_ok=True)
     click.echo(f"Loaded {len(train_df)} training rows and {len(test_df)} test rows.")
 
-    y_train = train_df["paid_classes"].astype(str)
-    y_test = test_df["paid_classes"].astype(str)
 
     # Select and fit a model using training data only.
     best_model_name, best_model, cv_results = fit_and_select_model(
@@ -90,50 +81,19 @@ def main(train_data, test_data, output_dir, seed):
     click.echo(f"Saved {best_model_name} to {model_path}")
 
     # Evaluate the fitted model on held-out test data.
-    test_predictions = best_model.predict(test_df[FEATURE_COLUMNS])
-    majority_class = y_train.mode().iloc[0]
-    baseline_predictions = [majority_class] * len(y_test)
+    test_results, confusion = evaluate_model(
+        best_model,
+        best_model_name,
+        train_df,
+        test_df,
+    )
 
-    test_rows = []
-    for model_name, predictions in [
-        (best_model_name, test_predictions),
-        ("Majority-class baseline", baseline_predictions),
-    ]:
-        test_rows.append(
-            {
-                "Model": model_name,
-                "Accuracy": accuracy_score(y_test, predictions),
-                "Precision (yes)": precision_score(
-                    y_test,
-                    predictions,
-                    pos_label="yes",
-                    zero_division=0,
-                ),
-                "Recall (yes)": recall_score(
-                    y_test,
-                    predictions,
-                    pos_label="yes",
-                    zero_division=0,
-                ),
-                "F1 (yes)": f1_score(
-                    y_test,
-                    predictions,
-                    pos_label="yes",
-                    zero_division=0,
-                ),
-            }
-        )
-
-    test_results = pd.DataFrame(test_rows)
-    test_results.to_csv(output_dir / "model_test_results.csv", index=False)
+    test_results.to_csv(
+        output_dir / "model_test_results.csv", index=False
+    )
     click.echo(test_results.to_string(index=False))
 
-    cm = confusion_matrix(y_test, test_predictions, labels=["no", "yes"])
-    confusion = pd.DataFrame(
-        cm,
-        index=pd.Index(["no", "yes"], name="Actual"),
-        columns=pd.Index(["no", "yes"], name="Predicted"),
-    )
+    cm = confusion.to_numpy()
     confusion.to_csv(output_dir / "confusion_matrix.csv")
     click.echo(confusion.to_string())
 
