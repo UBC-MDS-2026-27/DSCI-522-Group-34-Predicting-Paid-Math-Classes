@@ -16,6 +16,8 @@ format:
     toc-depth: 4
     toc-title: "Contents"
     toc-location: left
+execute:
+  echo: false
 ---
 
 ## Summary
