@@ -94,7 +94,7 @@ We welcome contributions. Please read [CONTRIBUTING.md](CONTRIBUTING.md) and fol
 ## Dependencies
 
 - R 4.6 with the packages pinned in [`renv.lock`](renv.lock), mainly tidyverse, reticulate, rmarkdown and knitr.
-- Python 3.14 with the packages listed in [`pyproject.toml`](pyproject.toml) and pinned in [`uv.lock`](uv.lock): pandas, scikit-learn, Altair, ipykernel, nbformat, nbclient, PyYAML and tabulate.
+- Python 3.14 with all direct dependencies specified in [`pyproject.toml`](pyproject.toml) and exact resolved package versions recorded in [`uv.lock`](uv.lock).
 - [uv](https://docs.astral.sh/uv/), [renv](https://rstudio.github.io/renv/) and [Quarto](https://quarto.org/).
 - The Docker image is built from the [`Dockerfile`](Dockerfile), which installs the software and packages needed to run the analysis.
 
