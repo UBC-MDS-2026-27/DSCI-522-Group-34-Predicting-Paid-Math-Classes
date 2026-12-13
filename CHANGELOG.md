@@ -19,7 +19,9 @@
 
 ### Chengyan (Yan) Zhao
 
-- [Add contributions here]
+- **Peer review: @lvifeng** Fixed the inconsistent code visibility in the report by adding a global `execute: echo: false` setting in `analysis/predicting-paid-math-classes.qmd`, ensuring that code is hidden in the rendered report. ([#76](https://github.com/UBC-MDS-2026-27/DSCI-522-Group-34-Repository/pull/76))
+- **Peer review: @lvifeng** Clarified the origin and purpose of the additional raw data files in `README.md`. Explained that only `student-mat.csv` is required to reproduce the analysis. Updated comments in `scripts/clean_split_data.py` to reference the official UCI dataset documentation. ([#82](https://github.com/UBC-MDS-2026-27/DSCI-522-Group-34-Repository/pull/82))
+- **Peer review: @lvifeng** Addressed the incomplete Python dependency list in `README.md` by directing readers to `pyproject.toml` for all direct dependencies and `uv.lock` for exact resolved package versions. ([#77](https://github.com/UBC-MDS-2026-27/DSCI-522-Group-34-Repository/pull/77))
 
 ### Arunark Singh
 
