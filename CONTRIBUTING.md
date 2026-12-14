@@ -130,22 +130,17 @@ More detail: [Working in a container over ssh with Positron](https://ubc-dsci.gi
 
 ## Re-running the analysis and rendering the report
 
-The report reads the files saved by the analysis scripts. Rendering the report alone does not rerun the analysis. Run these commands from the repository root, in order:
+The `Makefile` runs the whole analysis: it downloads the data, validates, cleans and splits it, runs the exploratory analysis, fits and evaluates the models, renders the report and copies it to `docs/index.html`. Make only reruns the steps whose inputs or scripts have changed. Run it from the repository root:
 
 ```bash
-docker compose run --rm analysis-env uv run python scripts/download_data.py --url https://archive.ics.uci.edu/static/public/320/student+performance.zip --output-file data/raw/student-mat.csv
-
-docker compose run --rm analysis-env uv run python scripts/clean_split_data.py --raw-data data/raw/student-mat.csv --data-to data/processed --seed 522
-
-docker compose run --rm analysis-env uv run python scripts/eda.py --input-data data/processed/student_math_train.csv --results-dir results
-
-docker compose run --rm analysis-env uv run python scripts/fit_evaluate.py --train-data data/processed/student_math_train.csv --test-data data/processed/student_math_test.csv --output-dir results --seed 522
-
-docker compose run --rm analysis-env uv run quarto render analysis/predicting-paid-math-classes.qmd
+docker compose run --rm analysis-env make all
 ```
 
-The final command renders `analysis/predicting-paid-math-classes.html`. To publish the report, follow the instructions in [Publishing the report](#publishing-the-report).
+If you are connected to the container with Positron, run `make all` directly in its terminal instead. To delete everything the analysis made and start from scratch, run `make clean`. It keeps the raw data and `docs/`.
 
+If you add a script, or a script starts reading or writing a new file, add it to the matching rule in the `Makefile`, so that Make knows when to rerun that step.
+
+Files that the analysis makes (`data/processed/`, `results/` and the rendered report in `analysis/`) are not committed, because `make all` recreates them. The only exception is `docs/index.html`, which GitHub Pages needs.
 
 ## Submitting your work
 
@@ -154,7 +149,7 @@ We use the [GitHub flow](https://docs.github.com/en/get-started/using-github/git
 1. **Core team members** create a branch in this repository. **External contributors** fork the repository and create a branch in their fork.
 2. Give the branch a short, descriptive name, such as `fix-figure-labels` or `add-eda-table`.
 3. Keep each branch focused on one piece of work.
-4. Make your changes in the container, then render the report (see the command above) and check that it builds without errors.
+4. Make your changes in the container, then run `make all` and `make test` (see above and [Testing](#testing)) and check that both finish without errors.
 5. Commit with clear messages that explain what changed and why, for example `Add stratified train/test split before EDA`.
 6. Push your branch and open a pull request against `main`. Describe what you changed, link the related issue (for example, `Closes #12`), and point out anything reviewers should check closely.
 7. At least one other team member must review and approve the pull request before it is merged. Nobody pushes directly to `main`.
@@ -175,17 +170,25 @@ Then merge the branch into `main` in a pull request. After the merge builds the 
 
 ## Publishing the report
 
-The report on Github Pages is a copy of the rendered report in `docs/index.html`.
-Each time you re-render the report, copy it there, then commit and push:
+The report on GitHub Pages is a copy of the rendered report in `docs/index.html`. `make all` updates it automatically, and `make publish` updates only that copy. After it runs, commit and push `docs/index.html`:
 
-``` bash
-cp analysis/predicting-paid-math-classes.html docs/index.html
+```bash
+git add docs/index.html
+git commit -m "Publish updated report"
+```
+
+## Testing
+
+Reusable code lives in functions in `src/`, one function per file, and each function has tests in `tests/` written with pytest. When you add or change a function, write or update its tests: at least two tests for normal cases, one for an edge case, and one for input that should raise an error. Run all the tests with:
+
+```bash
+docker compose run --rm analysis-env make test
 ```
 
 ## Style
 
 - R code should follow the [tidyverse style guide](https://style.tidyverse.org/).
-- Python code should follow [PEP 8](https://peps.python.org/pep-0008/).
+- Python code should follow the [black](https://black.readthedocs.io/) style. Format your code with black before you commit it.
 - Use descriptive variable names and comment any step that is not obvious.
 - Write report text in full sentences, use plain-English feature names rather than code variable names, and spell out acronyms the first time you use them.
 - Every figure and table in the report needs a number and a caption, and must be referred to in the text.
