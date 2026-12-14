@@ -15,8 +15,8 @@
 
 ### Vikasini Senthilkumar
 
-- **Peer review: @cfigue09** Fixed tables showing as plain text with row numbers by removing the R `reticulate` block from the report, so Quarto renders them as HTML tables. ([#<PR number>](<PR link>))
-- **Peer review: @cfigue09** Added the missing DOI for Aurini and Davies (2004), and moved all references into a BibTeX file (`analysis/references.bib`) with Quarto citations. ([#<PR number>](<PR link>))
+- **Peer review: @cfigue09** Fixed tables showing as plain text with row numbers by removing the R `reticulate` block from the report, so Quarto renders them as HTML tables. ([#89](https://github.com/UBC-MDS-2026-27/DSCI-522-Group-34-Repository/pull/89))
+- **Peer review: @cfigue09** Added the missing DOI for Aurini and Davies (2004), and moved all references into a BibTeX file (`analysis/references.bib`) with Quarto citations. ([#89](https://github.com/UBC-MDS-2026-27/DSCI-522-Group-34-Repository/pull/89))
 - **Peer review: @cfigue09** Formatted all Python code in `scripts/`, `src/` and `tests/` with black for consistent style. ([#<PR number>](<PR link>))
 - **TA review: Milestone 1** No release was created for Milestone 1. Created the `0.0.1` release pointing to our Milestone 1 work. ([0.0.1](https://github.com/UBC-MDS-2026-27/DSCI-522-Group-34-Repository/releases/tag/0.0.1))
 - **TA review: Milestone 3** Some lines in `eda.py` and `fit_evaluate.py` did not follow black style. Formatted all Python code in `scripts/`, `src/` and `tests/` with black. ([#<PR number>](<PR link>))
