@@ -68,7 +68,7 @@ $(MODEL_RESULTS) &: data/processed/student_math_train.csv \
 		--seed $(SEED)
 
 # Step 5: render the report from the tables and figures it shows
-$(REPORT).html: $(REPORT).qmd analysis/references.bib $(EDA_RESULTS) $(MODEL_RESULTS)
+$(REPORT).html: $(REPORT).qmd analysis/references.bib data/processed/student_math_train.csv $(EDA_RESULTS) $(MODEL_RESULTS)
 	$(QUARTO) render $(REPORT).qmd
 
 # Step 6: publish the report to docs/, which GitHub Pages serves
@@ -82,6 +82,7 @@ docs/index.html: $(REPORT).html
 # Delete everything the pipeline made, so `make all` starts fresh.
 # docs/ is kept: GitHub Pages serves the report from it.
 clean:
+	rm -f $(RAW_DATA)
 	rm -f $(PROCESSED_DATA)
 	rm -f $(EDA_RESULTS) $(MODEL_RESULTS)
 	rm -f $(REPORT).html

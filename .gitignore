@@ -23,6 +23,7 @@ data/raw/*.zip
 .Rhistory
 
 # Files the Makefile makes (make clean deletes them)
+data/raw/
 data/processed/
 results/
 analysis/*.html

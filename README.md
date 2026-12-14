@@ -105,7 +105,7 @@ We welcome contributions. Please read [CONTRIBUTING.md](CONTRIBUTING.md) and fol
 ├── .github/workflows/publish-dockerhub.yml    # builds and publishes the image
 ├── pyproject.toml, uv.lock, .python-version   # Python environment (uv)
 ├── renv.lock, .Rprofile, renv/, DESCRIPTION   # R environment (renv)
-├── DSCI-522-Group-34-Repository.Rproj         # RStudio project file
+├── DSCI-522-Group-34-Predicting-Paid-Math-Classes.Rproj  # RStudio project file
 ├── scripts/
 │   ├── download_data.py                       # step 1: downloads the raw data
 │   ├── clean_split_data.py                    # step 2: validates, cleans and splits the data
@@ -118,7 +118,7 @@ We welcome contributions. Please read [CONTRIBUTING.md](CONTRIBUTING.md) and fol
 │   └── evaluate_model.py
 ├── tests/                                     # tests for the functions in src/
 ├── data/
-│   ├── raw/                                   # data exactly as downloaded from UCI
+│   ├── raw/                                   # data downloaded from UCI (made by make all)
 │   └── processed/                             # cleaned data and train/test split (made by make all)
 ├── results/                                   # figures, tables and the fitted model (made by make all)
 ├── analysis/
