@@ -167,6 +167,7 @@ def main(input_data: Path, results_dir: Path) -> None:
         ordered=True,
     )
     study_summary = study_summary.sort_values("studytime")
+    study_summary.to_csv(results_dir / "studytime_paid_participation.csv", index=False)
 
     chart = (
         alt.Chart(study_summary)

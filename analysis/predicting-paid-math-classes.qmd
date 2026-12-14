@@ -22,9 +22,68 @@ execute:
   echo: false
 ---
 
+```{python}
+import pandas as pd
+
+# Values quoted in the text, read from the files the analysis scripts saved,
+# so the text always matches the tables and figures.
+paid_counts = pd.read_csv("../results/paid_classes_summary.csv").set_index(
+    "Attended paid classes"
+)
+study_rates = pd.read_csv("../results/studytime_paid_participation.csv").set_index(
+    "studytime"
+)
+cv_table = pd.read_csv("../results/model_cv_results.csv")
+test_table = pd.read_csv("../results/model_test_results.csv").set_index("Model")
+confusion_counts = pd.read_csv("../results/confusion_matrix.csv", index_col="Actual")
+
+
+def percent(value, digits=1):
+    """Format a proportion such as 0.642 as a percentage such as '64.2%'."""
+    return f"{value * 100:.{digits}f}%"
+
+
+# Sample sizes
+n_train = int(paid_counts["Students"].sum())
+n_test = int(confusion_counts.to_numpy().sum())
+n_total = n_train + n_test
+train_share = percent(n_train / n_total, 0)
+test_share = percent(n_test / n_total, 0)
+
+# Paid class participation in the training set
+n_paid = int(paid_counts.loc["yes", "Students"])
+n_not_paid = int(paid_counts.loc["no", "Students"])
+percent_paid = f"{paid_counts.loc['yes', 'Percent']:.1f}%"
+percent_not_paid = f"{paid_counts.loc['no', 'Percent']:.1f}%"
+
+# Participation by weekly study time
+study_low = percent(study_rates.loc["<2 hours", "participation_rate"], 0)
+study_high = percent(study_rates.loc[">10 hours", "participation_rate"], 0)
+
+# Cross-validation (the script sorts the models from best to worst)
+best_model = cv_table.loc[0, "Model"]
+cv_accuracy = percent(cv_table.loc[0, "Mean validation accuracy"])
+cv_sd = f"{cv_table.loc[0, 'SD across folds'] * 100:.1f}"
+
+# Held-out test set
+test_accuracy = percent(test_table.loc[best_model, "Accuracy"])
+baseline_accuracy = percent(test_table.loc["Majority-class baseline", "Accuracy"])
+test_precision = percent(test_table.loc[best_model, "Precision (yes)"])
+test_recall = percent(test_table.loc[best_model, "Recall (yes)"])
+test_f1 = f"{test_table.loc[best_model, 'F1 (yes)']:.3f}"
+
+# Confusion matrix (rows: actual, columns: predicted)
+true_pos = int(confusion_counts.loc["yes", "yes"])
+true_neg = int(confusion_counts.loc["no", "no"])
+false_pos = int(confusion_counts.loc["no", "yes"])
+false_neg = int(confusion_counts.loc["yes", "no"])
+n_actual_yes = true_pos + false_neg
+n_actual_no = true_neg + false_pos
+```
+
 ## Summary
 
-We looked at whether students’ family backgrounds and study habits could help predict who attended paid mathematics classes. This question matters because paid tutoring provides additional academic support, and access to it may differ across families. Using data from 395 students at two Portuguese schools, we compared three models. Logistic regression performed best during cross-validation, with an average accuracy of 64.2%. On the test data, its accuracy was 58.6%, slightly higher than the 54.5% accuracy of always predicting the most common outcome. This suggests the information in our dataset offers some help with prediction, but the results are modest. This modest signal may guide further research into who accesses tutoring, but it is not strong enough for reliable individual predictions. The data covers only two schools, and the model doesn’t include every possible reason a student might attend tutoring. It also shows patterns in the data, not that a student’s background or study habits cause them to take paid classes.
+We looked at whether students’ family backgrounds and study habits could help predict who attended paid mathematics classes. This question matters because paid tutoring provides additional academic support, and access to it may differ across families. Using data from `{python} n_total` students at two Portuguese schools, we compared three models. Logistic regression performed best during cross-validation, with an average accuracy of `{python} cv_accuracy`. On the test data, its accuracy was `{python} test_accuracy`, slightly higher than the `{python} baseline_accuracy` accuracy of always predicting the most common outcome. This suggests the information in our dataset offers some help with prediction, but the results are modest. This modest signal may guide further research into who accesses tutoring, but it is not strong enough for reliable individual predictions. The data covers only two schools, and the model doesn’t include every possible reason a student might attend tutoring. It also shows patterns in the data, not that a student’s background or study habits cause them to take paid classes.
 
 ## Introduction
 
@@ -34,7 +93,7 @@ However, we believe that participation in paid tutoring may reflect more than ac
 
 Building on these perspectives, our study aims to understand which student characteristics help distinguish participants from non-participants. This may inform further research into access to supplementary learning opportunities. We ask: Can students’ family backgrounds and study-related characteristics predict whether they attend paid tutoring in mathematics?
 
-To answer this question, we use the mathematics subset of the Student Performance dataset from the UCI Machine Learning Repository [@cortez2008]. It contains 395 student records from two Portuguese secondary schools, collected through school reports and questionnaires, where each row represents one student’s record for the mathematics course.
+To answer this question, we use the mathematics subset of the Student Performance dataset from the UCI Machine Learning Repository [@cortez2008]. It contains `{python} n_total` student records from two Portuguese secondary schools, collected through school reports and questionnaires, where each row represents one student’s record for the mathematics course.
 
 Our predictors include parents’ education levels and occupations, family size, whether the parents live together, weekly study time, past class failures, family educational support, the school the student attends, and whether the student lives in an urban or rural area. The response variable is paid mathematics tutoring participation, recorded as “yes” or “no”, which makes this a binary classification problem. We exclude first-period, second-period, and final grades because these may already reflect tutoring participation. Our analysis evaluates predictive relationships within this sample. It does not establish why students attend tutoring or whether tutoring improves their grades.
 
@@ -64,17 +123,11 @@ The `clean_split_data.py` script validates the raw data, keeps the response and 
 
 ### Splitting the data
 
-Before exploring the data, we split it into a training set of 75% with 296 students and a test set of 25% with 99 students. The `clean_split_data.py` script uses a stratified split so that both sets have a similar share of students who take paid classes. We fixed the random seed at 522 so the split is repeatable. All exploratory analysis and model building use only the training set, and the test set is kept aside for the final evaluation.
-
-```{python}
-#| echo: false
-
-import pandas as pd
-```
+Before exploring the data, we split it into a training set of `{python} train_share` with `{python} n_train` students and a test set of `{python} test_share` with `{python} n_test` students. The `clean_split_data.py` script uses a stratified split so that both sets have a similar share of students who take paid classes. We fixed the random seed at 522 so the split is repeatable. All exploratory analysis and model building use only the training set, and the test set is kept aside for the final evaluation.
 
 ### Exploratory Data Analysis
 
-We used the training set to summarize the participation in paid mathematics classes. We also examine whether participation varied by weekly study time. @tbl-paid-summary reports the number and percentage of students in each participation group. Of the 296 students, 136 (45.9%) attended paid classes and 160 (54.1%) did not. Therefore the two groups are fairly balanced, with slightly more students in the non-participation group.
+We used the training set to summarize the participation in paid mathematics classes. We also examine whether participation varied by weekly study time. @tbl-paid-summary reports the number and percentage of students in each participation group. Of the `{python} n_train` students, `{python} n_paid` (`{python} percent_paid`) attended paid classes and `{python} n_not_paid` (`{python} percent_not_paid`) did not. Therefore the two groups are fairly balanced, with slightly more students in the non-participation group.
 
 ```{python}
 #| label: tbl-paid-summary
@@ -85,7 +138,7 @@ paid_summary = pd.read_csv("../results/paid_classes_summary.csv")
 paid_summary.style.hide(axis="index").format({"Percent": "{:.1f}"})
 ```
 
-The dataset records weekly study time in four categories: less than 2 hours, 2-5 hours, 5-10 hours and more than 10 hours. @fig-studytime-paid shows the percentage of students attending paid classes within each study-time group, using only the training set. Participation in paid mathematics classes was higher among students who reported more weekly study time. About 33% of students who studied less than 2 hours per week attended paid classes compared with about 62% of those who studied more than 10 hours per week.
+The dataset records weekly study time in four categories: less than 2 hours, 2-5 hours, 5-10 hours and more than 10 hours. @fig-studytime-paid shows the percentage of students attending paid classes within each study-time group, using only the training set. Participation in paid mathematics classes was higher among students who reported more weekly study time. About `{python} study_low` of students who studied less than 2 hours per week attended paid classes compared with about `{python} study_high` of those who studied more than 10 hours per week.
 
 ![Percentage of students attending paid mathematics classes within each weekly study-time group in the training set.](../results/studytime_paid_participation.png){#fig-studytime-paid}
 
@@ -127,7 +180,7 @@ As shown in @tbl-cv-results and @fig-cv-accuracy, logistic regression had the hi
 
 ### Held-out test results
 
-The selected model is refit using all training observations, then evaluated on the test observations that were set aside before cross-validation. We report accuracy and the precision, recall, and F1 score for students who attended paid mathematics classes. The majority-class baseline always predicts the most common outcome in the training data.Test metrics are summarized in @tbl-test-results, and the model’s predictions are shown in @tbl-confusion-matrix and @fig-confusion-matrix.
+The selected model is refit using all training observations, then evaluated on the test observations that were set aside before cross-validation. We report accuracy and the precision, recall, and F1 score for students who attended paid mathematics classes. The majority-class baseline always predicts the most common outcome in the training data. Test metrics are summarized in @tbl-test-results, and the model’s predictions are shown in @tbl-confusion-matrix and @fig-confusion-matrix.
 
 ```{python}
 #| label: tbl-test-results
@@ -157,13 +210,13 @@ confusion.reset_index().style.hide(axis="index")
 
 ![Confusion matrix for the selected model on the held-out test set.](../results/confusion_matrix.png){#fig-confusion-matrix}
 
-The five-fold cross-validation comparison selected logistic regression, with a mean validation accuracy of 64.2% (standard deviation 2.4 percentage points). On the held-out test set, it achieved 58.6% accuracy, compared with 54.5% for the majority-class baseline. For students who attended paid classes, precision was 53.8%, recall was 62.2%, and F1 was 0.577. The confusion matrix shows 28 correctly identified students who attended classes, 30 correctly identified students who did not, 24 false positives, and 17 false negatives. @tbl-cv-results and @fig-cv-accuracy are used only for model selection; @tbl-test-results, @tbl-confusion-matrix, and @fig-confusion-matrix report final test-set performance.
+The five-fold cross-validation comparison selected logistic regression, with a mean validation accuracy of `{python} cv_accuracy` (standard deviation `{python} cv_sd` percentage points). On the held-out test set, it achieved `{python} test_accuracy` accuracy, compared with `{python} baseline_accuracy` for the majority-class baseline. For students who attended paid classes, precision was `{python} test_precision`, recall was `{python} test_recall`, and F1 was `{python} test_f1`. The confusion matrix shows `{python} true_pos` correctly identified students who attended classes, `{python} true_neg` correctly identified students who did not, `{python} false_pos` false positives, and `{python} false_neg` false negatives. @tbl-cv-results and @fig-cv-accuracy are used only for model selection; @tbl-test-results, @tbl-confusion-matrix, and @fig-confusion-matrix report final test-set performance.
 
 ## Discussion
 
-The results provide a limited answer to our research question. Logistic regression performed best in cross-validation, but its 58.6% test accuracy was only slightly higher than the 54.5% majority-class baseline. It correctly identified 28 of the 45 students who attended paid mathematics classes and 30 of the 54 who did not. However, it also predicted tutoring for 24 students who did not attend, and missed 17 who did. So, while the selected characteristics may help distinguish between the two groups, they do not give a reliable prediction for an individual student.
+The results provide a limited answer to our research question. Logistic regression performed best in cross-validation, but its `{python} test_accuracy` test accuracy was only slightly higher than the `{python} baseline_accuracy` majority-class baseline. It correctly identified `{python} true_pos` of the `{python} n_actual_yes` students who attended paid mathematics classes and `{python} true_neg` of the `{python} n_actual_no` who did not. However, it also predicted tutoring for `{python} false_pos` students who did not attend, and missed `{python} false_neg` who did. So, while the selected characteristics may help distinguish between the two groups, they do not give a reliable prediction for an individual student.
 
-We expected family and study-related characteristics to provide some useful information, since decisions about extra classes may be connected to students’ learning experiences and family circumstances. But this dataset cannot tell us why a student attended tutoring, and our model does not include factors such as family income, academic goals, or a student’s perceived need for extra help. The data also cover only 395 students from two schools in Portugal, so the results may not apply to students in other schools or countries. Finally, these are associations used for prediction; they do not show that a particular background or study habit causes a student to attend paid classes.
+We expected family and study-related characteristics to provide some useful information, since decisions about extra classes may be connected to students’ learning experiences and family circumstances. But this dataset cannot tell us why a student attended tutoring, and our model does not include factors such as family income, academic goals, or a student’s perceived need for extra help. The data also cover only `{python} n_total` students from two schools in Portugal, so the results may not apply to students in other schools or countries. Finally, these are associations used for prediction; they do not show that a particular background or study habit causes a student to attend paid classes.
 
 A useful next step would be to repeat the analysis with students from more schools and include measures of tutoring access, family resources, and reasons for seeking extra help. That could help determine whether the modest performance here reflects limits in the predictors, the small sample, or both.
 
