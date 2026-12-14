@@ -6,7 +6,7 @@ By participating, you agree to follow our [Code of Conduct](CODE_OF_CONDUCT.md).
 
 ## Reporting a bug
 
-If something does not work, for example the container does not start or the report does not render, please [open an issue](https://github.com/UBC-MDS-2026-27/DSCI-522-Group-34-Repository/issues) and include:
+If something does not work, for example the container does not start or the report does not render, please [open an issue](https://github.com/UBC-MDS-2026-27/DSCI-522-Group-34-Predicting-Paid-Math-Classes/issues) and include:
 
 - what you were trying to do and the exact command you ran;
 - the full error message; if it's a container problem also provide the output of `docker compose logs`;

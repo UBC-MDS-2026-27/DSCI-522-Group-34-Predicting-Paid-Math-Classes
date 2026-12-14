@@ -4,7 +4,7 @@
 
 This project was completed for DSCI 522 (Data Science Workflows), a course in the Master of Data Science program at the University of British Columbia.
 
-**Rendered report:** [View the report on GitHub Pages](https://ubc-mds-2026-27.github.io/DSCI-522-Group-34-Repository/)
+**Rendered report:** [View the report on GitHub Pages](https://ubc-mds-2026-27.github.io/DSCI-522-Group-34-Predicting-Paid-Math-Classes/)
 
 ## Summary
 
@@ -25,8 +25,8 @@ We run the analysis in a Docker container so everyone uses the same software and
 Install and launch [Docker Desktop](https://www.docker.com/get-started/). Clone the repository and move into it.
 
 ```bash
-git clone https://github.com/UBC-MDS-2026-27/DSCI-522-Group-34-Repository.git
-cd DSCI-522-Group-34-Repository
+git clone https://github.com/UBC-MDS-2026-27/DSCI-522-Group-34-Predicting-Paid-Math-Classes.git
+cd DSCI-522-Group-34-Predicting-Paid-Math-Classes
 ```
 
 Run the following commands from the repository root.

@@ -20,7 +20,7 @@
 - **Peer review: @cfigue09** Formatted all Python code in `scripts/`, `src/` and `tests/` with black for consistent style. ([#<PR number>](<PR link>))
 - **TA review: Milestone 1** No release was created for Milestone 1. Created the `0.0.1` release pointing to our Milestone 1 work. ([0.0.1](https://github.com/UBC-MDS-2026-27/DSCI-522-Group-34-Repository/releases/tag/0.0.1))
 - **TA review: Milestone 3** Some lines in `eda.py` and `fit_evaluate.py` did not follow black style. Formatted all Python code in `scripts/`, `src/` and `tests/` with black. ([#<PR number>](<PR link>))
-- **TA review: Milestone 3** The repository name was not relevant to the project topic. Renamed the repository from `DSCI-522-Group-34-Repository` to `paid-math-classes-predictor`. ([#<issue number>](<issue link>))
+- **TA review: Milestone 3** The repository name was not relevant to the project topic. Renamed the repository from `DSCI-522-Group-34-Repository` to `DSCI-522-Group-34-Predicting-Paid-Math-Classes`. ([#90](https://github.com/UBC-MDS-2026-27/DSCI-522-Group-34-Predicting-Paid-Math-Classes/issues/90))
 
 ### Chengyan (Yan) Zhao
 
