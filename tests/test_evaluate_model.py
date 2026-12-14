@@ -32,9 +32,7 @@ def test_perfect_predictions():
 
     model = MockModel(["no", "yes", "no", "yes"])
 
-    results, confusion = evaluate_model(
-        model, "Mock model", train_df, test_df
-    )
+    results, confusion = evaluate_model(model, "Mock model", train_df, test_df)
 
     assert results.shape == (2, 5)
     assert results.iloc[0]["Model"] == "Mock model"
@@ -53,9 +51,7 @@ def test_mixed_predictions():
 
     model = MockModel(["no", "yes", "yes", "yes"])
 
-    results, confusion = evaluate_model(
-        model, "Mock model", train_df, test_df
-    )
+    results, confusion = evaluate_model(model, "Mock model", train_df, test_df)
 
     assert results.iloc[0]["Accuracy"] == pytest.approx(0.75)
     assert results.iloc[0]["Precision (yes)"] == pytest.approx(2 / 3)
@@ -75,9 +71,7 @@ def test_no_positive_predictions():
 
     model = MockModel(["no", "no", "no", "no"])
 
-    results, confusion = evaluate_model(
-        model, "Mock model", train_df, test_df
-    )
+    results, confusion = evaluate_model(model, "Mock model", train_df, test_df)
 
     assert results.iloc[0]["Accuracy"] == pytest.approx(0.5)
     assert results.iloc[0]["Precision (yes)"] == 0
