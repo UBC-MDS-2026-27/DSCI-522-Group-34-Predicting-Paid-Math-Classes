@@ -118,7 +118,7 @@ We welcome contributions. Please read [CONTRIBUTING.md](CONTRIBUTING.md) and fol
 │   └── evaluate_model.py
 ├── tests/                                     # tests for the functions in src/
 ├── data/
-│   ├── raw/                                   # data exactly as downloaded from UCI
+│   ├── raw/                                   # data downloaded from UCI (made by make all)
 │   └── processed/                             # cleaned data and train/test split (made by make all)
 ├── results/                                   # figures, tables and the fitted model (made by make all)
 ├── analysis/

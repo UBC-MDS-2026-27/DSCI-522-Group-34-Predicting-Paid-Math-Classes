@@ -82,6 +82,7 @@ docs/index.html: $(REPORT).html
 # Delete everything the pipeline made, so `make all` starts fresh.
 # docs/ is kept: GitHub Pages serves the report from it.
 clean:
+	rm -f $(RAW_DATA)
 	rm -f $(PROCESSED_DATA)
 	rm -f $(EDA_RESULTS) $(MODEL_RESULTS)
 	rm -f $(REPORT).html
