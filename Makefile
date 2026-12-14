@@ -21,6 +21,8 @@ PROCESSED_DATA = data/processed/student_math_clean.csv \
 	data/processed/student_math_train.csv \
 	data/processed/student_math_test.csv
 EDA_RESULTS = results/paid_classes_summary.csv \
+	results/parent_education_paid_participation.png \
+	results/parent_job_paid_participation.png \
 	results/studytime_paid_participation.png
 MODEL_RESULTS = results/model_cv_results.csv \
 	results/model_cv_accuracy.png \
