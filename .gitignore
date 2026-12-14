@@ -21,3 +21,9 @@ analysis/.quarto/
 data/raw/*.zip
 .Rproj.user
 .Rhistory
+
+# Files the Makefile makes (make clean deletes them)
+data/processed/
+results/
+analysis/*.html
+analysis/*_files/
