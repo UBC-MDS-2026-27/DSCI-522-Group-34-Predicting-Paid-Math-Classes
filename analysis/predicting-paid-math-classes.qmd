@@ -43,12 +43,6 @@ The `clean_split_data.py` script validates the raw data, keeps the response and 
 
 Before exploring the data, we split it into a training set of 75% with 296 students and a test set of 25% with 99 students. The `clean_split_data.py` script uses a stratified split so that both sets have a similar share of students who take paid classes. We fixed the random seed at 522 so the split is repeatable. All exploratory analysis and model building use only the training set, and the test set is kept aside for the final evaluation.
 
-```{r}
-#| include: false
-library(reticulate)
-use_virtualenv("/opt/venv", required = TRUE)
-```
-
 ```{python}
 import pandas as pd
 
