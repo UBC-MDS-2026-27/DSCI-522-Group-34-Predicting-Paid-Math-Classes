@@ -68,7 +68,7 @@ $(MODEL_RESULTS) &: data/processed/student_math_train.csv \
 		--seed $(SEED)
 
 # Step 5: render the report from the tables and figures it shows
-$(REPORT).html: $(REPORT).qmd analysis/references.bib $(EDA_RESULTS) $(MODEL_RESULTS)
+$(REPORT).html: $(REPORT).qmd analysis/references.bib data/processed/student_math_train.csv $(EDA_RESULTS) $(MODEL_RESULTS)
 	$(QUARTO) render $(REPORT).qmd
 
 # Step 6: publish the report to docs/, which GitHub Pages serves

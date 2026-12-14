@@ -37,6 +37,9 @@ cv_table = pd.read_csv("../results/model_cv_results.csv")
 test_table = pd.read_csv("../results/model_test_results.csv").set_index("Model")
 confusion_counts = pd.read_csv("../results/confusion_matrix.csv", index_col="Actual")
 
+# Number of predictors: every column of the training data except the response
+train_columns = pd.read_csv("../data/processed/student_math_train.csv", nrows=0).columns
+n_predictors = len(train_columns) - 1
 
 def percent(value, digits=1):
     """Format a proportion such as 0.642 as a percentage such as '64.2%'."""
@@ -105,7 +108,7 @@ We use the mathematics subset of the Student Performance dataset from the UCI Ma
 
 ### Data cleaning
 
-To prepare the data for analysis, we kept only the response variable and the 11 predictors related to our question. We gave each variable a clearer name. The data had no missing values or duplicate rows.
+To prepare the data for analysis, we kept only the response variable and the `{python} n_predictors` predictors related to our question. We gave each variable a clearer name. The data had no missing values or duplicate rows.
 
 Several variables were stored as short codes, so we replaced them with readable labels.
 
