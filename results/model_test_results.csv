@@ -1,3 +1,0 @@
-Model,Accuracy,Precision (yes),Recall (yes),F1 (yes)
-Logistic regression,0.5858585858585859,0.5384615384615384,0.6222222222222222,0.5773195876288659
-Majority-class baseline,0.5454545454545454,0.0,0.0,0.0
