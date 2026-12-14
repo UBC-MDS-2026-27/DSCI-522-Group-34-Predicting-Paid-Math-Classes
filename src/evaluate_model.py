@@ -88,9 +88,7 @@ def evaluate_model(best_model, best_model_name, train_df, test_df):
 
     test_results = pd.DataFrame(test_rows)
 
-    cm = confusion_matrix(
-        y_test, test_predictions, labels=["no", "yes"]
-    )
+    cm = confusion_matrix(y_test, test_predictions, labels=["no", "yes"])
 
     confusion = pd.DataFrame(
         cm,

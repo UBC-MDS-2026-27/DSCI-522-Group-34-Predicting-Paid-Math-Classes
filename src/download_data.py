@@ -5,6 +5,7 @@ from pathlib import Path
 from urllib.request import urlopen
 from zipfile import ZipFile
 
+
 def download_data(url, output_file):
     """
     Download the UCI student performance ZIP, extract student-mat.csv from the nested student.zip, and save it to output_file.

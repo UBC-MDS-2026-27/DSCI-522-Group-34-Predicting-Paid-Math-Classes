@@ -14,6 +14,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from src.fit_model import fit_and_select_model
 from src.evaluate_model import evaluate_model
 
+
 @click.command()
 @click.option(
     "--train-data",
@@ -46,7 +47,6 @@ def main(train_data, test_data, output_dir, seed):
     test_df = pd.read_csv(test_data)
     output_dir.mkdir(parents=True, exist_ok=True)
     click.echo(f"Loaded {len(train_df)} training rows and {len(test_df)} test rows.")
-
 
     # Select and fit a model using training data only.
     best_model_name, best_model, cv_results = fit_and_select_model(
@@ -88,9 +88,7 @@ def main(train_data, test_data, output_dir, seed):
         test_df,
     )
 
-    test_results.to_csv(
-        output_dir / "model_test_results.csv", index=False
-    )
+    test_results.to_csv(output_dir / "model_test_results.csv", index=False)
     click.echo(test_results.to_string(index=False))
 
     cm = confusion.to_numpy()

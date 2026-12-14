@@ -9,7 +9,6 @@ from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import OneHotEncoder, StandardScaler
 from sklearn.tree import DecisionTreeClassifier
 
-
 TARGET_COLUMN = "paid_classes"
 
 CATEGORICAL_COLUMNS = [
@@ -56,8 +55,7 @@ def fit_and_select_model(
     missing_columns = sorted(set(required_columns) - set(train_df.columns))
     if missing_columns:
         raise ValueError(
-            "Training data is missing required columns: "
-            + ", ".join(missing_columns)
+            "Training data is missing required columns: " + ", ".join(missing_columns)
         )
 
     if train_df.empty:

@@ -6,7 +6,6 @@ import altair as alt
 import click
 import pandas as pd
 
-
 STUDYTIME_ORDER = ["<2 hours", "2-5 hours", "5-10 hours", ">10 hours"]
 
 
@@ -27,7 +26,11 @@ def main(input_data: Path, results_dir: Path) -> None:
     """Save the paid-class summary table and study-time participation chart."""
     try:
         train_df = pd.read_csv(input_data)
-    except (pd.errors.ParserError, pd.errors.EmptyDataError, UnicodeDecodeError) as error:
+    except (
+        pd.errors.ParserError,
+        pd.errors.EmptyDataError,
+        UnicodeDecodeError,
+    ) as error:
         raise click.ClickException(f"Could not read the input CSV: {error}") from error
 
     required_columns = {"paid_classes", "studytime"}
@@ -49,9 +52,7 @@ def main(input_data: Path, results_dir: Path) -> None:
         .rename_axis("Attended paid classes")
         .reset_index(name="Students")
     )
-    paid_summary["Percent"] = (
-        100 * paid_summary["Students"] / len(train_df)
-    ).round(1)
+    paid_summary["Percent"] = (100 * paid_summary["Students"] / len(train_df)).round(1)
     paid_summary.to_csv(results_dir / "paid_classes_summary.csv", index=False)
 
     # Figure 1: participation rate within each weekly study-time group.
@@ -62,7 +63,7 @@ def main(input_data: Path, results_dir: Path) -> None:
         .agg(
             participation_rate=("attend", "mean"),
             n_students=("attend", "size"),
-            )
+        )
     )
 
     study_summary["label"] = (
@@ -94,12 +95,14 @@ def main(input_data: Path, results_dir: Path) -> None:
                 axis=alt.Axis(format=".0%"),
                 scale=alt.Scale(domain=[0, 1]),
             ),
-        )+ 
-        alt.Chart(study_summary).mark_text(
+        )
+        + alt.Chart(study_summary)
+        .mark_text(
             align="right",
             dx=-5,
             color="white",
-        ).encode(
+        )
+        .encode(
             y=alt.Y("studytime:N", sort=STUDYTIME_ORDER),
             x="participation_rate:Q",
             text="label:N",
