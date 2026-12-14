@@ -9,6 +9,7 @@ author:
     affiliation: UBC Master of Data Science, 2026–27
   - name: Arunark Singh
     affiliation: UBC Master of Data Science, 2026–27
+date: last-modified
 bibliography: references.bib
 format:
   html:
