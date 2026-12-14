@@ -128,11 +128,23 @@ More detail: [Working in a container over ssh with Positron](https://ubc-dsci.gi
 
 </details>
 
-To re-run the analysis and render the report without opening the container:
+## Re-running the analysis and rendering the report
 
-``` bash
+The report reads the files saved by the analysis scripts. Rendering the report alone does not rerun the analysis. Run these commands from the repository root, in order:
+
+```bash
+docker compose run --rm analysis-env uv run python scripts/download_data.py --url https://archive.ics.uci.edu/static/public/320/student+performance.zip --output-file data/raw/student-mat.csv
+
+docker compose run --rm analysis-env uv run python scripts/clean_split_data.py --raw-data data/raw/student-mat.csv --data-to data/processed --seed 522
+
+docker compose run --rm analysis-env uv run python scripts/eda.py --input-data data/processed/student_math_train.csv --results-dir results
+
+docker compose run --rm analysis-env uv run python scripts/fit_evaluate.py --train-data data/processed/student_math_train.csv --test-data data/processed/student_math_test.csv --output-dir results --seed 522
+
 docker compose run --rm analysis-env uv run quarto render analysis/predicting-paid-math-classes.qmd
 ```
+
+The final command renders `analysis/predicting-paid-math-classes.html`. To publish the report, follow the instructions in [Publishing the report](#publishing-the-report).
 
 
 ## Submitting your work
@@ -151,7 +163,7 @@ We use the [GitHub flow](https://docs.github.com/en/get-started/using-github/git
 On a new branch, inside the container:
 
 - **Python:** run `uv add <package>==<version>`, and commit both `pyproject.toml` and `uv.lock`.
-- **R:** install it with `renv::install("<package>")`, use it in the report, run `renv::snapshot()`, and commit `renv.lock`.
+- **R:** install it with `renv::install("<package>")`, add or update the package in `DESCRIPTION`, then run `renv::snapshot()` to update `renv.lock`. Commit both `DESCRIPTION` and `renv.lock`.
 
 Push the branch. Github Actions builds and publishes a new image, then commits the new `sha-` tag to `docker-compose.yml` on your branch. When the workflow finishes, run:
 ``` bash

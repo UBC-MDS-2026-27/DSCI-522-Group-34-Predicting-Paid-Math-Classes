@@ -16,6 +16,8 @@ We use the mathematics file of the *Student Performance* data set (Cortez, 2008)
 
 The `download_data.py` script downloads the data into `data/raw/`. The `clean_split_data.py` script then validates the raw data, cleans it, and writes the cleaned data and the train/test split to `data/processed/`.
 
+The original UCI archive also contains `student-por.csv` (Portuguese language course data), `student-merge.R` (a script for merging the two course datasets), and `student.txt` (the dataset codebook). These files were obtained during the initial manual download and are not required to reproduce our analysis. The automated download script extracts only `student-mat.csv`, which is the sole raw data file used in our analysis. Variable definitions and valid values are documented on the [UCI Student Performance dataset page](https://archive.ics.uci.edu/dataset/320/student+performance).
+
 ## Usage
 
 We run the analysis in a Docker container so everyone uses the same software and package versions. The image is available on [Docker Hub](https://hub.docker.com/r/arunark3/dsci-522-group-34-repository).
@@ -94,7 +96,7 @@ We welcome contributions. Please read [CONTRIBUTING.md](CONTRIBUTING.md) and fol
 ## Dependencies
 
 - R 4.6 with the packages pinned in [`renv.lock`](renv.lock), mainly tidyverse, reticulate, rmarkdown and knitr.
-- Python 3.14 with the packages listed in [`pyproject.toml`](pyproject.toml) and pinned in [`uv.lock`](uv.lock): pandas, scikit-learn, Altair, ipykernel, nbformat, nbclient, PyYAML and tabulate.
+- Python 3.14 with all direct dependencies specified in [`pyproject.toml`](pyproject.toml) and exact resolved package versions recorded in [`uv.lock`](uv.lock).
 - [uv](https://docs.astral.sh/uv/), [renv](https://rstudio.github.io/renv/) and [Quarto](https://quarto.org/).
 - The Docker image is built from the [`Dockerfile`](Dockerfile), which installs the software and packages needed to run the analysis.
 

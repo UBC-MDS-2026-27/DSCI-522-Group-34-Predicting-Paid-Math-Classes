@@ -1,15 +1,29 @@
 ---
 title: "Predicting Extra Paid Mathematics Classes from Student Background"
-author: "Vikasini Senthilkumar, Shorya Jain, Chengyan(Yan) Zhao, Arunark Singh "
+author:
+  - name: Vikasini Senthilkumar
+    affiliation: UBC Master of Data Science, 2026–27
+  - name: Shorya Jain
+    affiliation: UBC Master of Data Science, 2026–27
+  - name: Chengyan (Yan) Zhao
+    affiliation: UBC Master of Data Science, 2026–27
+  - name: Arunark Singh
+    affiliation: UBC Master of Data Science, 2026–27
 bibliography: references.bib
 format:
   html:
     embed-resources: true
+    toc: true
+    toc-depth: 4
+    toc-title: "Contents"
+    toc-location: left
+execute:
+  echo: false
 ---
 
 ## Summary
 
-We looked at whether students’ family backgrounds and study habits could help predict who attended paid mathematics classes. Using data from 395 students at two Portuguese schools, we compared three models. Logistic regression performed best during cross-validation, with an average accuracy of 64.2%. On the test data, its accuracy was 58.6%, slightly higher than the 54.5% accuracy of always predicting the most common outcome. This suggests the information in our dataset offers some help with prediction, but the results are modest. The data covers only two schools, and the model doesn’t include every possible reason a student might attend tutoring. It also shows patterns in the data, not that a student’s background or study habits cause them to take paid classes.
+We looked at whether students’ family backgrounds and study habits could help predict who attended paid mathematics classes. This question matters because paid tutoring provides additional academic support, and access to it may differ across families. Using data from 395 students at two Portuguese schools, we compared three models. Logistic regression performed best during cross-validation, with an average accuracy of 64.2%. On the test data, its accuracy was 58.6%, slightly higher than the 54.5% accuracy of always predicting the most common outcome. This suggests the information in our dataset offers some help with prediction, but the results are modest. This modest signal may guide further research into who accesses tutoring, but it is not strong enough for reliable individual predictions. The data covers only two schools, and the model doesn’t include every possible reason a student might attend tutoring. It also shows patterns in the data, not that a student’s background or study habits cause them to take paid classes.
 
 ## Introduction
 
@@ -44,26 +58,27 @@ The `clean_split_data.py` script validates the raw data, keeps the response and 
 Before exploring the data, we split it into a training set of 75% with 296 students and a test set of 25% with 99 students. The `clean_split_data.py` script uses a stratified split so that both sets have a similar share of students who take paid classes. We fixed the random seed at 522 so the split is repeatable. All exploratory analysis and model building use only the training set, and the test set is kept aside for the final evaluation.
 
 ```{python}
-import pandas as pd
+#| echo: false
 
+import pandas as pd
 ```
 
 ### Exploratory Data Analysis
 
-We used the training set to summarize the participation in paid mathematics classes. We also examine whether participation varied by weekly study time. Table 1 reports the number and percentage of students in each participation group. Of the 296 students, 136 (45.9%) attended paid classes and 160 (54.1%) did not. Therefore the two groups are fairly balanced, with slightly more students in the non-participation group.
-
-**Table 1.** Number and percentage of students in the training set who attended paid mathematics classes.
+We used the training set to summarize the participation in paid mathematics classes. We also examine whether participation varied by weekly study time. @tbl-paid-summary reports the number and percentage of students in each participation group. Of the 296 students, 136 (45.9%) attended paid classes and 160 (54.1%) did not. Therefore the two groups are fairly balanced, with slightly more students in the non-participation group.
 
 ```{python}
+#| label: tbl-paid-summary
+#| tbl-cap: "Number and percentage of students in the training set who attended paid mathematics classes."
+#| echo: false
+
 paid_summary = pd.read_csv("../results/paid_classes_summary.csv")
-paid_summary
+paid_summary.style.hide(axis="index").format({"Percent": "{:.1f}"})
 ```
 
-The dataset records weekly study time in four categories: less than 2 hours, 2-5 hours, 5-10 hours and more than 10 hours. Figure 1 shows the percentage of students attending paid classes within each study-time group, using only the training set. Participation in paid mathematics classes was higher among students who reported more weekly study time. About 33% of students who studied less than 2 hours per week attended paid classes compared with about 62% of those who studied more than 10 hours per week.
+The dataset records weekly study time in four categories: less than 2 hours, 2-5 hours, 5-10 hours and more than 10 hours. @fig-studytime-paid shows the percentage of students attending paid classes within each study-time group, using only the training set. Participation in paid mathematics classes was higher among students who reported more weekly study time. About 33% of students who studied less than 2 hours per week attended paid classes compared with about 62% of those who studied more than 10 hours per week.
 
-![Paid class participation by weekly study time](../results/studytime_paid_participation.png)
-
-**Figure 1.** Percentage of students attending paid mathematics classes within each weekly study-time group in the training set.
+![Percentage of students attending paid mathematics classes within each weekly study-time group in the training set.](../results/studytime_paid_participation.png){#fig-studytime-paid}
 
 ### Classification Model
 
@@ -73,47 +88,61 @@ We use logistic regression as a simple linear baseline, a shallow decision tree 
 
 #### Cross-validation model fitting
 
-The `fit_evaluate.py` script compares the three models using five-fold stratified cross-validation and saves the validation results for Table 2 and Figure 2.
+The `fit_evaluate.py` script compares the three models using five-fold stratified cross-validation and saves the validation results for @tbl-cv-results and @fig-cv-accuracy.
 
 ## Results
 
 ### Cross Validation Model Comparison and Selection
 
-**Table 2.** Five-fold cross-validation accuracy on training data.
-
 ```{python}
+#| label: tbl-cv-results
+#| tbl-cap: "Five-fold cross-validation accuracy on training data."
 #| echo: false
+
 cv_results = pd.read_csv("../results/model_cv_results.csv")
-cv_results.round(3)
+cv_results.style.hide(axis="index").format({
+    "Mean validation accuracy": "{:.3f}",
+    "SD across folds": "{:.3f}",
+})
 ```
 
-![Figure 2. Mean five-fold validation accuracy for each candidate model.](../results/model_cv_accuracy.png)
+![Mean five-fold validation accuracy for each candidate model.](../results/model_cv_accuracy.png){#fig-cv-accuracy}
 
-Logistic regression was selected because it had the highest mean validation accuracy across the five folds. We then used it to evaluate performance on the held-out test set.
+As shown in @tbl-cv-results and @fig-cv-accuracy, logistic regression had the highest mean validation accuracy across the five folds. We then used it to evaluate performance on the held-out test set.
 
 ### Held-out test results
 
-The selected model is refit using all training observations, then evaluated on the test observations that were set aside before cross-validation. We report accuracy and the precision, recall, and F1 score for students who attended paid mathematics classes. The majority-class baseline always predicts the most common outcome in the training data.
-
-**Table 3.** Held-out test metrics for the selected model and majority-class baseline.
+The selected model is refit using all training observations, then evaluated on the test observations that were set aside before cross-validation. We report accuracy and the precision, recall, and F1 score for students who attended paid mathematics classes. The majority-class baseline always predicts the most common outcome in the training data.Test metrics are summarized in @tbl-test-results, and the model’s predictions are shown in @tbl-confusion-matrix and @fig-confusion-matrix.
 
 ```{python}
+#| label: tbl-test-results
+#| tbl-cap: "Held-out test metrics for the selected model and majority-class baseline."
 #| echo: false
+
 test_results = pd.read_csv("../results/model_test_results.csv")
-test_results.round(3)
+test_results.style.hide(axis="index").format({
+    "Accuracy": "{:.3f}",
+    "Precision (yes)": "{:.3f}",
+    "Recall (yes)": "{:.3f}",
+    "F1 (yes)": "{:.3f}",
+})
 ```
-
-**Table 4.** Confusion matrix for the selected model on the held-out test set. Rows show actual outcomes and columns show predicted outcomes.
 
 ```{python}
+#| label: tbl-confusion-matrix
+#| tbl-cap: "Confusion matrix for the selected model on the held-out test set. Rows show actual outcomes and columns show predicted outcomes."
 #| echo: false
-confusion = pd.read_csv("../results/confusion_matrix.csv", index_col="Actual")
-confusion
+
+confusion = pd.read_csv(
+    "../results/confusion_matrix.csv",
+    index_col="Actual",
+)
+confusion.reset_index().style.hide(axis="index")
 ```
 
-![Figure 3. Confusion matrix for the selected model on the held-out test set.](../results/confusion_matrix.png)
+![Confusion matrix for the selected model on the held-out test set.](../results/confusion_matrix.png){#fig-confusion-matrix}
 
-The five-fold cross-validation comparison selected logistic regression, with a mean validation accuracy of 64.2% (standard deviation 2.4 percentage points). On the held-out test set, it achieved 58.6% accuracy, compared with 54.5% for the majority-class baseline. For students who attended paid classes, precision was 53.8%, recall was 62.2%, and F1 was 0.577. The confusion matrix shows 28 correctly identified students who attended classes, 30 correctly identified students who did not, 24 false positives, and 17 false negatives. Table 2 and Figure 2 are used only for model selection; Tables 3 and 4 and Figure 3 report final test-set performance.
+The five-fold cross-validation comparison selected logistic regression, with a mean validation accuracy of 64.2% (standard deviation 2.4 percentage points). On the held-out test set, it achieved 58.6% accuracy, compared with 54.5% for the majority-class baseline. For students who attended paid classes, precision was 53.8%, recall was 62.2%, and F1 was 0.577. The confusion matrix shows 28 correctly identified students who attended classes, 30 correctly identified students who did not, 24 false positives, and 17 false negatives. @tbl-cv-results and @fig-cv-accuracy are used only for model selection; @tbl-test-results, @tbl-confusion-matrix, and @fig-confusion-matrix report final test-set performance.
 
 ## Discussion
 

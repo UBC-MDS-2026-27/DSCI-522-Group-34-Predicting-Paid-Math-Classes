@@ -59,7 +59,17 @@ def main(input_data: Path, results_dir: Path) -> None:
         train_df.dropna(subset=["studytime", "paid_classes"])
         .assign(attend=lambda frame: frame["paid_classes"].eq("yes"))
         .groupby("studytime", as_index=False)
-        .agg(participation_rate=("attend", "mean"))
+        .agg(
+            participation_rate=("attend", "mean"),
+            n_students=("attend", "size"),
+            )
+    )
+
+    study_summary["label"] = (
+        (study_summary["participation_rate"] * 100).round().astype(int).astype(str)
+        + "% (n="
+        + study_summary["n_students"].astype(str)
+        + ")"
     )
 
     study_summary["studytime"] = pd.Categorical(
@@ -84,9 +94,17 @@ def main(input_data: Path, results_dir: Path) -> None:
                 axis=alt.Axis(format=".0%"),
                 scale=alt.Scale(domain=[0, 1]),
             ),
+        )+ 
+        alt.Chart(study_summary).mark_text(
+            align="right",
+            dx=-5,
+            color="white",
+        ).encode(
+            y=alt.Y("studytime:N", sort=STUDYTIME_ORDER),
+            x="participation_rate:Q",
+            text="label:N",
         )
-        .properties(width=500, height=180)
-    )
+    ).properties(width=500, height=180)
 
     chart_path = results_dir / "studytime_paid_participation.png"
     try:
