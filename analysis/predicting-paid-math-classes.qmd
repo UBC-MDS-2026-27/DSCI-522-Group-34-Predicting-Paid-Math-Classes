@@ -9,6 +9,7 @@ author:
     affiliation: UBC Master of Data Science, 2026–27
   - name: Arunark Singh
     affiliation: UBC Master of Data Science, 2026–27
+bibliography: references.bib
 format:
   html:
     embed-resources: true
@@ -26,7 +27,7 @@ We looked at whether students’ family backgrounds and study habits could help 
 
 ## Introduction
 
-Private tutoring provides students with additional academic instruction outside regular school lessons. This includes help with coursework and examination preparation. In their study of tutoring agencies in Ontario, Aurini and Davies (2004) describe how private tutoring expanded from informal assistance into organized learning centres that offer a broader range of educational services. This suggests that paid tuition is becoming a trend. However, we believe that participation in paid tutoring may reflect more than academic difficulty. Using German household survey data, Hille, Spieß, and Staneva (2016) document differences in tutoring participation across income groups. They highlighted the importance of considering family resources when studying access to supplementary education. In Portugal, Fonseca (1996) examines how family resources and competition for educational qualifications shape educational opportunities and strategies. Although this research concerns higher education rather than mathematics tutoring specifically, it still provides historical context for examining family background in educational participation. More directly, Qu (2025) analyzes mathematics achievement among students in two Portuguese secondary schools. This research considered family, individual, and school-related characteristics, including paid tutoring. Building on these perspectives, our study aims to understand which student characteristics help distinguish participants from non-participants. This may inform further research into access to supplementary learning opportunities. We ask: Can students’ family backgrounds and study-related characteristics predict whether they attend paid tutoring in mathematics? To answer this question, we use the mathematics subset of the Student Performance dataset from the UCI Machine Learning Repository (Cortez 2008). It contains 395 student records from two Portuguese secondary schools, collected through school reports and questionnaires, where each row represents one student’s record for the mathematics course. Our predictors include parents’ education levels and occupations, family size, whether the parents live together, weekly study time, past class failures, family educational support, the school the student attends, and whether the student lives in an urban or rural area. The response variable is paid mathematics tutoring participation, recorded as “yes” or “no”, which makes this a binary classification problem. We exclude first-period, second-period, and final grades because these may already reflect tutoring participation. Our analysis evaluates predictive relationships within this sample. It does not establish why students attend tutoring or whether tutoring improves their grades.
+Private tutoring provides students with additional academic instruction outside regular school lessons. This includes help with coursework and examination preparation. In their study of tutoring agencies in Ontario, @aurini2004 describe how private tutoring expanded from informal assistance into organized learning centres that offer a broader range of educational services. This suggests that paid tuition is becoming a trend. However, we believe that participation in paid tutoring may reflect more than academic difficulty. Using German household survey data, @hille2016 document differences in tutoring participation across income groups. They highlighted the importance of considering family resources when studying access to supplementary education. In Portugal, @fonseca1996 examines how family resources and competition for educational qualifications shape educational opportunities and strategies. Although this research concerns higher education rather than mathematics tutoring specifically, it still provides historical context for examining family background in educational participation. More directly, @qu2025 analyzes mathematics achievement among students in two Portuguese secondary schools. This research considered family, individual, and school-related characteristics, including paid tutoring. Building on these perspectives, our study aims to understand which student characteristics help distinguish participants from non-participants. This may inform further research into access to supplementary learning opportunities. We ask: Can students’ family backgrounds and study-related characteristics predict whether they attend paid tutoring in mathematics? To answer this question, we use the mathematics subset of the Student Performance dataset from the UCI Machine Learning Repository [@cortez2008]. It contains 395 student records from two Portuguese secondary schools, collected through school reports and questionnaires, where each row represents one student’s record for the mathematics course. Our predictors include parents’ education levels and occupations, family size, whether the parents live together, weekly study time, past class failures, family educational support, the school the student attends, and whether the student lives in an urban or rural area. The response variable is paid mathematics tutoring participation, recorded as “yes” or “no”, which makes this a binary classification problem. We exclude first-period, second-period, and final grades because these may already reflect tutoring participation. Our analysis evaluates predictive relationships within this sample. It does not establish why students attend tutoring or whether tutoring improves their
 
 ## Methods
 
@@ -55,12 +56,6 @@ The `clean_split_data.py` script validates the raw data, keeps the response and 
 ### Splitting the data
 
 Before exploring the data, we split it into a training set of 75% with 296 students and a test set of 25% with 99 students. The `clean_split_data.py` script uses a stratified split so that both sets have a similar share of students who take paid classes. We fixed the random seed at 522 so the split is repeatable. All exploratory analysis and model building use only the training set, and the test set is kept aside for the final evaluation.
-
-```{r}
-#| include: false
-library(reticulate)
-use_virtualenv("/opt/venv", required = TRUE)
-```
 
 ```{python}
 #| echo: false
@@ -159,12 +154,5 @@ A useful next step would be to repeat the analysis with students from more schoo
 
 ## References
 
-Aurini, Janice, and Scott Davies. 2004. “The Transformation of Private Tutoring: Education in a Franchise Form.” *The Canadian Journal of Sociology* 29 (3): 419-438.\
-\
-Cortez, Paulo. 2008. "Student Performance." UCI Machine Learning Repository. https://doi.org/10.24432/C5TG7T.\
-\
-Fonseca, Maria Manuel Vieira da. 1996. “Recent Trends in Portuguese Higher Education: Closure, Usurpation and Differentiation.” *Mediterranean Journal of Educational Studies* 1 (2): 1–33.\
-\
-Hille, Adrian, C. Katharina Spieß, and Mila Staneva. 2016. “More and More Students, Especially Those from Middle-Income Households, Are Using Private Tutoring.” *DIW Economic Bulletin* 6 (6): 63-71.\
-\
-Qu, Qing. 2025. “Analysis of the Factors Affecting Academic Performance of Students in Two Portuguese High Schools: School, Family, and Individual Factors” In *Proceedings of the 2025 10th International Conference on Social Sciences and Economic Development (ICSSED 2025)*, 39-48. Advances in Economics, Business and Management Research. Altantis Press. https://doi.org/10.2991/978-94-6463-734-2_6
+::: {#refs}
+:::
