@@ -30,4 +30,6 @@
 
 ### Arunark Singh
 
-- [Add contributions here]
+- **Peer review: @demarillacizere** The EDA only explored weekly study time, although the research question is about family background. Added two figures showing paid class participation by parents' education and occupation in `scripts/eda.py`, and discussed them in the EDA section of the report. ([#94](https://github.com/UBC-MDS-2026-27/DSCI-522-Group-34-Predicting-Paid-Math-Classes/pull/94))
+- **Peer review: @demarillacizere** The Introduction was one long paragraph. Split it into five shorter paragraphs (background, related research, research question, data, and variables and scope) in `analysis/predicting-paid-math-classes.qmd`, and fixed its last sentence, which was cut off. ([#94](https://github.com/UBC-MDS-2026-27/DSCI-522-Group-34-Predicting-Paid-Math-Classes/pull/94))
+- **Peer review: @demarillacizere** The download script re-downloaded the data and overwrote the existing file every time it ran. The analysis now runs through the `Makefile`, which only runs the download step when `data/raw/student-mat.csv` is missing or the download script has changed, so the data is no longer downloaded or replaced unnecessarily. ([#88](https://github.com/UBC-MDS-2026-27/DSCI-522-Group-34-Predicting-Paid-Math-Classes/pull/88))
