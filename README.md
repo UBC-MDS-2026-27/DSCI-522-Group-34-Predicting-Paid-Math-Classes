@@ -101,6 +101,7 @@ We welcome contributions. Please read [CONTRIBUTING.md](CONTRIBUTING.md) and fol
 ├── Dockerfile                                 # builds the analysis image
 ├── docker-compose.yml                         # runs the image from Docker Hub
 ├── .gitattributes                             # keeps LF line endings for the Makefile
+├── .gitignore                                 # files Git should not track (e.g. .venv/data/processed/, results/)
 ├── .github/workflows/publish-dockerhub.yml    # builds and publishes the image
 ├── pyproject.toml, uv.lock, .python-version   # Python environment (uv)
 ├── renv.lock, .Rprofile, renv/, DESCRIPTION   # R environment (renv)
